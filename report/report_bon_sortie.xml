@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =========================================================
+         Rapport QWeb : Bon de Sortie
+         ========================================================= -->
+
+    <template id="report_bon_sortie_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: Arial; font-size: 14px; color: #000;">
+
+                        <!-- ===== Titre ===== -->
+                        <div style="text-align: center; margin-top: 20px; margin-bottom: 40px;">
+                            <h2 style="margin: 0;">Bon De Sortie</h2>
+                        </div>
+
+                        <!-- ===== Informations ===== -->
+                        <div style="margin-bottom: 30px;">
+                            <p>Date : <span t-field="o.scheduled_date"
+                                    t-options='{"widget": "date"}' /></p>
+                            <p>Client : <span t-field="o.partner_id.name" /></p>
+                            <p>Ville : <span t-field="o.partner_id.city" /></p>
+                            <p>N° de commande : <span t-field="o.origin" /></p>
+                            <p>Commercial : <span t-field="o.user_id.name" /></p>
+                        </div>
+
+                        <!-- ===== Tableau ===== -->
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th
+                                        style="border: 1px solid #000; padding: 8px; text-align: center;">
+                                        Références
+                                    </th>
+                                    <th
+                                        style="border: 1px solid #000; padding: 8px; text-align: center;">
+                                        Réactifs
+                                    </th>
+                                    <th
+                                        style="border: 1px solid #000; padding: 8px; text-align: center;">
+                                        Quantité
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.move_ids" t-as="move">
+                                    <td style="border: 1px solid #000; height: 40px; padding: 8px;">
+                                        <span t-field="move.product_id.default_code" />
+                                    </td>
+                                    <td style="border: 1px solid #000; height: 40px; padding: 8px;">
+                                        <span t-field="move.product_id.name" />
+                                    </td>
+                                    <td
+                                        style="border: 1px solid #000; height: 40px; padding: 8px; text-align: center;">
+                                        <span t-field="move.product_uom_qty" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- ===== Signature ===== -->
+                        <div style="margin-top: 60px; text-align: right;">
+                            <div style="display: inline-block; text-align: left;">
+                                <span>Signature :</span>
+                                <div
+                                    style="width: 250px; height: 80px; border-bottom: 1px solid #000; margin-top: 10px;"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Action Report -->
+    <template id="report_bon_sortie">
+        <t t-call="stock_dual_documents.report_bon_sortie_document" />
+    </template>
+
+</odoo>

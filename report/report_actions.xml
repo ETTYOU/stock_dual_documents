@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Actions de rapport pour le Bon de Sortie Interne.
+
+        Ce rapport est lié au modèle stock.picking et apparaît
+        dans le menu Imprimer (⚙️).
+    -->
+
+    <!-- Rapport : Bon de Sortie Interne -->
+    <record id="action_report_bon_sortie" model="ir.actions.report">
+        <field name="name">Bon de Sortie</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">stock_dual_documents.report_bon_sortie</field>
+        <field name="report_file">stock_dual_documents.report_bon_sortie</field>
+        <field name="print_report_name">'Bon de Sortie - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

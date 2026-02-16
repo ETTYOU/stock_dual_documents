@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        =======================================================================
+        Vues pour Stock Dual Documents
+        =======================================================================
+
+        Héritage de la vue formulaire stock.picking pour ajouter le bouton
+        "Bon de Sortie" dans le header.
+
+        1. « Bon de Sortie » : visible si picking sortant + pas terminé/annulé
+    -->
+
+    <record id="view_picking_form_dual_documents" model="ir.ui.view">
+        <field name="name">stock.picking.form.dual.documents</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+
+            <!-- Ajout des boutons d'impression dans le header -->
+            <button name="button_validate" position="after">
+
+                <!-- Bouton Bon de Sortie : préparation en cours -->
+                <button name="%(stock_dual_documents.action_report_bon_sortie)d"
+                        string="Bon de Sortie"
+                        type="action"
+                        class="btn-secondary"
+                        icon="fa-print"
+                        invisible="picking_type_code != 'outgoing' or state in ('done', 'cancel')"
+                        groups="stock_dual_documents.group_print_bon_sortie"
+                        data-hotkey="shift+s"/>
+
+            </button>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Groupes de sécurité pour le module Stock Dual Documents.
+
+        Deux groupes distincts contrôlent l'accès à l'impression :
+        - group_print_bon_sortie : impression du Bon de Sortie interne
+        - group_print_bon_livraison : impression du Bon de Livraison client
+
+        Les deux héritent de stock.group_stock_user pour garantir
+        que seuls les utilisateurs du module Inventaire y ont accès.
+    -->
+
+    <!-- Groupe : Impression Bon de Sortie -->
+    <record id="group_print_bon_sortie" model="res.groups">
+        <field name="name">Impression Bon de Sortie</field>
+        <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+        <field name="comment">
+            Permet d'imprimer le Bon de Sortie interne depuis les
+            opérations de transfert en cours de préparation.
+        </field>
+    </record>
+
+    <!-- Groupe : Impression Bon de Livraison -->
+    <record id="group_print_bon_livraison" model="res.groups">
+        <field name="name">Impression Bon de Livraison</field>
+        <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+        <field name="comment">
+            Permet d'imprimer le Bon de Livraison client depuis les
+            opérations de transfert validées (état « Terminé »).
+        </field>
+    </record>
+
+</odoo>
