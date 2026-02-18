@@ -18,9 +18,9 @@
                     <!-- ===== Date / Numéro ===== -->
                     <table style="width:100%; margin-bottom:40px;">
                         <tr>
-                            <td style="width:10%;">
+                            <td style="width:15%;">
                                 <div
-                                    style="background:#e9ecef; padding:6px 15px; border-radius:8px; font-weight:bold; display:inline-block;">
+                                    style="background:#e9ecef; padding:6px 25px; border-radius:8px; font-weight:bold; display:inline-block;">
                                     Date
                                 </div>
                                 <div style="margin-top:5px;">
@@ -28,9 +28,9 @@
                                 </div>
                             </td>
 
-                            <td style="width:90%;">
+                            <td style="width:85%;">
                                 <div
-                                    style="background:#e9ecef; padding:6px 15px; border-radius:8px; font-weight:bold; display:inline-block;">
+                                    style="background:#e9ecef; padding:6px 30px; border-radius:8px; font-weight:bold; display:inline-block;">
                                     Numéro
                                 </div>
                                 <div style="margin-top:5px;">
@@ -78,20 +78,19 @@
                                 <th style="background:#e9ecef; padding:6px;">Référence</th>
                                 <th style="background:#e9ecef;">Désignation</th>
                                 <th style="background:#e9ecef;">Qté</th>
-                                <th style="background:#e9ecef;">Reste</th>
-                                <th style="background:#e9ecef;">Cond.</th>
-                                <th style="background:#e9ecef;">P.U HT</th>
-                                <th style="background:#e9ecef;">Montant HT</th>
+                                <th style="background:#e9ecef;">Reste à livrer</th>
+                                <th style="background:#e9ecef;">Conditionnement</th>
                             </tr>
                         </thead>
 
                         <tbody>
                             <tr t-foreach="lines" t-as="move" style="page-break-inside:avoid;">
-                                <td style="padding:6px; border-bottom:1px solid #ddd;">
+                                <td
+                                    style="text-align:center;padding:6px; border-bottom:1px solid #ddd;">
                                     <span t-field="move.product_id.default_code" />
                                 </td>
 
-                                <td style="border-bottom:1px solid #ddd;">
+                                <td style="text-align:center;border-bottom:1px solid #ddd;">
                                     <span t-field="move.product_id.name" />
                                 </td>
 
@@ -108,60 +107,9 @@
                                 <td style="text-align:center; border-bottom:1px solid #ddd;">
                                     <span t-field="move.product_uom.name" />
                                 </td>
-
-                                <td style="text-align:right; border-bottom:1px solid #ddd;">
-                                    <t t-if="move.sale_line_id">
-                                        <span t-field="move.sale_line_id.price_unit" />
-                                    </t>
-                                </td>
-
-                                <td style="text-align:right; border-bottom:1px solid #ddd;">
-                                    <t t-if="move.sale_line_id">
-                                        <t t-set="amount"
-                                            t-value="move.quantity * move.sale_line_id.price_unit" />
-                                        <span t-esc="amount" />
-                                    </t>
-                                </td>
                             </tr>
                         </tbody>
                     </table>
-
-                    <!-- ===== Calcul Port sécurisé ===== -->
-                    <t t-set="port"
-                        t-value="sum(line.price_subtotal for line in sale.order_line if line._fields.get('is_delivery') and line.is_delivery) if sale else 0" />
-
-                    <!-- ===== Calcul Total ===== -->
-                    <t t-set="total"
-                        t-value="sum(move.quantity * move.sale_line_id.price_unit for move in lines if move.sale_line_id) + port" />
-
-                    <!-- ===== Totaux ===== -->
-                    <table style="width:100%; border-collapse:collapse;">
-                        <tr style="background:#e9ecef;">
-
-                            <!-- PORT LABEL -->
-                            <td
-                                style="width:15%;font-weight:bold;padding:8px;border-top-left-radius:8px;border-bottom-left-radius:8px;">
-                                Port</td>
-
-                            <!-- PORT VALUE -->
-                            <td
-                                style="width:15%;padding:8px;text-align:right;border-top-right-radius:8px;border-bottom-right-radius:8px;">
-                                <span t-esc="port" />
-                            </td>
-
-                            <!-- TOTAL LABEL -->
-                            <td
-                                style="width:35%;font-weight:bold;font-size:16px;padding:8px;border-top-left-radius:8px;border-bottom-left-radius:8px;">
-                                TOTAL</td>
-
-                            <!-- TOTAL VALUE -->
-                            <td
-                                style="width:35%;padding:8px;text-align:right;font-weight:bold;font-size:16px;border-top-right-radius:8px;border-bottom-right-radius:8px;">
-                                <span t-esc="total" />
-                            </td>
-                        </tr>
-                    </table>
-
                 </div>
 
             </t>
